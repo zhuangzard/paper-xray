@@ -18,7 +18,7 @@ user_invocable: true
 
 ### 步骤 1：接收论文
 
-等待用户提供论文（PDF 路径、文本内容或论文链接）。如果用户提供链接，使用 web_fetch 工具获取内容。
+等待用户提供论文（PDF 路径、文本内容或论文链接）。如果用户提供链接，使用 web_fetch 工具获取内容。如果有PDF链接，同时下载PDF原文保存。
 
 ### 步骤 2：执行认知提取算法
 
@@ -63,87 +63,29 @@ user_invocable: true
 
 ### 步骤 4：生成逻辑结构图
 
-使用纯 ASCII 字符（仅用 +, -, |, >, <, /, \, *, =, . 等基础符号）绘制论文核心逻辑流程。
+使用纯 ASCII 字符绘制论文核心逻辑流程。
 
-### 步骤 5：生成 Org 报告
+### 步骤 5：生成 Markdown 报告
 
-将分析结果写入 org-mode 文件。要求：
-- 文字精确、简练、清晰
-- 使用自然段落，不使用表格
-- ASCII 图形仅用纯 ASCII 基础符号，不用 Unicode
+将分析结果写入 Markdown 文件（.md），格式清晰、结构化。
 
-```org
-#+title:      xray-{简短标题}
-#+date:       [{YYYY-MM-DD Day HH:MM}]
-#+filetags:   :read:xray:paper:
-#+identifier: {YYYYMMDDTHHMMSS}
-#+source:     {论文链接}
-#+authors:    {作者}
-#+venue:      {会议/期刊}
+### 步骤 6：保存文件
 
-* NAPKIN FORMULA
+**保存路径规范：**
 
-#+begin_example
-+----------------------------------------------------------+
-|                                                          |
-|   {餐巾纸公式}                                            |
-|                                                          |
-+----------------------------------------------------------+
-#+end_example
+所有论文分析文件保存到 iCloud Documents 下的 OpenClaw 目录：
 
-{一句话解释公式含义}
-
-* PROBLEM
-
-**痛点定义**: {一句话定义问题}
-
-**前人困境**: {为什么之前解决不了}
-
-* INSIGHT
-
-**核心直觉**: {作者的灵光一闪，用最直白的语言}
-
-**关键步骤**:
-1. {神来之笔1}
-2. {神来之笔2}
-
-* DELTA
-
-**vs SOTA**: {相比当前最佳的具体提升}
-
-**新拼图**: {为人类知识库增加了什么}
-
-* CRITIQUE
-
-**隐形假设**:
-- {假设1}
-- {假设2}
-
-**未解之谜**:
-- {遗留问题1}
-- {遗留问题2}
-
-* LOGIC FLOW
-
-#+begin_example
-{纯 ASCII 逻辑结构图: 问题 --> 洞见 --> 方法 --> 结果}
-#+end_example
-
-* NAPKIN SKETCH
-
-#+begin_example
-{餐巾纸图: 用 ASCII 绘制核心概念}
-#+end_example
+```
+~/Library/Mobile Documents/com~apple~CloudDocs/Documents/OpenClaw/论文分析/{论文简称}/
+├── 分析报告.md          # 分析报告（Markdown格式）
+└── {论文名称}.pdf       # 原文PDF（如果能下载）
 ```
 
-### 步骤 6：保存并打开
-
-1. 生成时间戳：使用 shell 执行 `date +%Y%m%dT%H%M%S` 获取当前时间
-2. 文件名格式（denote 规范）：`{时间戳}--xray-{简短标题}__read.org`
-   - 简短标题：取论文标题前 3-5 个关键词，小写，用连字符连接
-   - 示例：`20260207T171500--xray-dflash-block-diffusion__read.org`
-3. 保存路径：`~/Documents/notes/{文件名}`
-4. 使用 shell 执行：`open ~/Documents/notes/{文件名}`
+步骤：
+1. 创建论文专属子目录：`mkdir -p "~/Library/Mobile Documents/com~apple~CloudDocs/Documents/OpenClaw/论文分析/{论文简称}"`
+2. 保存分析报告为 `.md` 格式
+3. 如果论文有PDF下载链接，用 `curl` 下载原文PDF到同一目录
+4. 用 `open` 命令打开报告文件
 
 ## 输出质量标准
 
@@ -152,3 +94,4 @@ user_invocable: true
 - **批判**: 必须指出至少一个隐形假设或未解问题
 - **ASCII Art**: 仅用纯 ASCII 基础符号，不用 Unicode
 - **餐巾纸图/公式**: 必须一眼能懂
+- **中文输出**: 报告使用中文撰写
